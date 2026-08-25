@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #121212;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: #121212;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input[type="date"],
+input[type="time"] {
+  color-scheme: dark;
+}
+
+/* =========================================================
+   STAT ICONS
+========================================================= */
+
+.stat-icon-blue {
+  background: rgb(59 130 246 / 0.18);
+  color: #93c5fd;
+}
+
+.stat-icon-green {
+  background: rgb(34 197 94 / 0.18);
+  color: #86efac;
+}
+
+.stat-icon-red {
+  background: rgb(239 68 68 / 0.18);
+  color: #fca5a5;
+}
+
+/* =========================================================
+   LIGHT MODE
+========================================================= */
+
+html.light-mode {
+  background: #f4f5f7;
+  color-scheme: light;
+}
+
+html.light-mode body {
+  background: #f4f5f7;
+  color: #18181b;
+}
+
+html.light-mode .bg-\[\#121212\] {
+  background-color: #f4f5f7 !important;
+}
+
+html.light-mode .bg-\[\#151515\] {
+  background-color: #ffffff !important;
+}
+
+html.light-mode .bg-\[\#181818\] {
+  background-color: #ffffff !important;
+}
+
+html.light-mode .bg-\[\#111\] {
+  background-color: #f8f8fa !important;
+}
+
+html.light-mode .bg-\[\#0d0d0d\] {
+  background-color: #ffffff !important;
+}
+
+html.light-mode .bg-\[\#1a1a1a\] {
+  background-color: #ffffff !important;
+}
+
+html.light-mode .bg-\[\#272932\] {
+  background-color: #eef2ff !important;
+}
+
+html.light-mode .bg-\[\#33343a\] {
+  background-color: #eceef2 !important;
+}
+
+html.light-mode .bg-\[\#1c1c1c\] {
+  background-color: #eceef2 !important;
+}
+
+/* TEXT */
+
+html.light-mode .text-zinc-100 {
+  color: #18181b !important;
+}
+
+html.light-mode .text-zinc-300 {
+  color: #3f3f46 !important;
+}
+
+html.light-mode .text-zinc-400 {
+  color: #52525b !important;
+}
+
+html.light-mode .text-zinc-500 {
+  color: #71717a !important;
+}
+
+html.light-mode .text-zinc-600 {
+  color: #a1a1aa !important;
+}
+
+/* BORDERS */
+
+html.light-mode .border-white\/5 {
+  border-color: #e4e4e7 !important;
+}
+
+html.light-mode .border-white\/8 {
+  border-color: #e4e4e7 !important;
+}
+
+html.light-mode .border-white\/10 {
+  border-color: #d4d4d8 !important;
+}
+
+/* HOVERS */
+
+html.light-mode .hover\:bg-white\/5:hover {
+  background-color: #f4f4f5 !important;
+}
+
+html.light-mode .hover\:bg-white\/10:hover {
+  background-color: #e4e4e7 !important;
+}
+
+html.light-mode .hover\:text-white:hover {
+  color: #18181b !important;
+}
+
+html.light-mode .hover\:bg-\[\#161616\]:hover {
+  background-color: #f4f4f5 !important;
+}
+
+html.light-mode .hover\:bg-\[\#3b3c42\]:hover {
+  background-color: #e4e4e7 !important;
+}
+
+/* BUTTONS */
+
+html.light-mode .theme-toggle,
+html.light-mode .reminder-button {
+  border-color: #d4d4d8;
+  color: #3f3f46;
+}
+
+html.light-mode .theme-toggle:hover,
+html.light-mode .reminder-button:hover {
+  background: #e4e4e7;
+  color: #18181b;
+}
+
+/* INPUTS */
+
+html.light-mode input {
+  color: #18181b;
+}
+
+html.light-mode input::placeholder {
+  color: #a1a1aa;
+}
+
+html.light-mode input[type="date"],
+html.light-mode input[type="time"] {
+  color-scheme: light;
+}
+
+/* STAT ICONS */
+
+html.light-mode .stat-icon-blue {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+html.light-mode .stat-icon-green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+html.light-mode .stat-icon-red {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* MODAL */
+
+html.light-mode .bg-black\/70 {
+  background-color: rgb(
+    0 0 0 / 0.45
+  ) !important;
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes task-enter {
+  from {
+    opacity: 0;
+    transform:
+      translateY(8px)
+      scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+.task-enter {
+  animation:
+    task-enter
+    0.2s
+    ease-out;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform:
+      translateY(12px)
+      scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation:
+    modal-in
+    0.18s
+    ease-out;
+}
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+  .task-enter,
+  .animate-modal-in {
+    animation: none;
+  }
+
+  * {
+    transition-duration:
+      0s !important;
+  }
+}
